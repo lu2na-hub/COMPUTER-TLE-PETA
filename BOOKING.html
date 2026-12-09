@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking | Casa Katelo</title>
+    <link rel="stylesheet" href="WEB.css">
+</head>
+<body>
+    <div class="page">
+        <header>
+            <img src="LogoNoBG.png" alt="Casa Katelo logo" class="logo">
+            <div class="brand">
+                <h1>Casa Katelo</h1>
+                <h3>Tanauan, Batangas</h3>
+            </div>
+        </header>
+
+        <nav class="nav-panel" aria-label="Main navigation">
+            <a href="index.html">HOME</a>
+            <a href="MP1.html">MINI-PETA 1</a>
+            <a href="MP2.html">MINI-PETA 2</a>
+            <a href="MP3.html">MINI-PETA 3</a>
+            <a href="REFLECT.html">REFLECT</a>
+            <a class="active" href="BOOKING.html">BOOKING</a>
+        </nav>
+
+        <main>
+            <h2>Booking</h2>
+            <figure class="booking-photo">
+                <img src="Accept Photo.jpg" alt="Comfortable lounge seating at Casa Katelo">
+            </figure>
+            <script language="javascript">
+
+var name =prompt("Please enter your name:","Nickname");
+
+do {
+    var room =prompt("Please enter your desired room:","Single, Double, or Suite");
+} while ( room !== "Single" && room !== "Double" && room !== "Suite");
+
+var breakfast =confirm("Do you want to avail breakfast?");
+var laundry =confirm("Do you want to avail laundry service?");
+var roomService =confirm("Do you want to avail room service?");
+
+var breakfastAnswer;
+if (breakfast === true) {
+    breakfastAnswer = "yes";
+} else {
+    breakfastAnswer = "no";
+}
+
+var laundryAnswer;
+if (laundry === true) {
+    laundryAnswer = "yes";
+} else {
+    laundryAnswer = "no";
+}
+
+var roomServiceAnswer;
+if (roomService === true) {
+    roomServiceAnswer = "yes";
+} else {
+    roomServiceAnswer = "no";
+}
+
+var RoomBook;
+if (room == "Single" || room == "Double" || room == "Suite") {
+    RoomBook = true;
+} else {
+    RoomBook = false;
+}
+
+do{
+    var display =prompt("Choose which booking details you want to display","Room, Breakfast, Laundry, Room Service, All");
+} while (display != "Room" && display != "Breakfast" && display != "Laundry" && display != "Room Service" && display != "All");
+
+var Nservices = ["Your Room Type: ", "Breakfast: ", "Laundry: ", "Room Service: "];
+var services = [RoomBook, breakfast, laundry, roomService];
+var displayServices = [room, breakfastAnswer, laundryAnswer, roomServiceAnswer];
+var prices = [8000, 500, 300, 800]; 
+
+document.write("Welcome to Casa Katelo, " + name + "!</br>");
+
+for (var i = 0; i < displayServices.length; i++) {
+    document.write(Nservices[i] + displayServices[i] + "</br>" + "</br>");
+}
+
+document.write("Your booking details are as follows:</br></br>");
+switch(display) {
+  case "Room":
+    document.write(Nservices[0] + displayServices[0] + "</br> Price: Php" + prices[0] + "</br></br>");
+    break;
+  case "Breakfast":
+    document.write(Nservices[1] + displayServices[1] + "</br> Price: Php" + prices[1] + "</br></br>");
+    break;
+  case "Laundry":
+    document.write(Nservices[2] + displayServices[2] + "</br> Price: Php" + prices[2] + "</br></br>");
+    break;
+  case "Room Service":
+    document.write(Nservices[3] + displayServices[3] + "</br> Price: Php" + prices[3] + "</br></br>");
+    break;
+  case "All":
+    document.write(Nservices[0] + displayServices[0] + "</br> Price: Php" + prices[0] + "</br></br>");
+    document.write(Nservices[1] + displayServices[1] + "</br> Price: Php" + prices[1] + "</br></br>");
+    document.write(Nservices[2] + displayServices[2] + "</br> Price: Php" + prices[2] + "</br></br>");
+    document.write(Nservices[3] + displayServices[3] + "</br> Price: Php" + prices[3] + "</br></br>");
+    break;
+  default:
+}
+
+var totalCost = 0;
+
+
+for (var i = 0; i < services.length; i++) {
+    if (services[i] === true) {
+        totalCost += prices[i]; 
+    }
+}
+document.write("Total Cost: Php" + totalCost + "</br>");
+
+document.write("Thank you for booking with us! We look forward to your stay at Casa Katelo.");
+
+            </script>
+        </main>
+
+        <footer>
+            <p>Casa Katelo</p>
+        </footer>
+    </div>
+</body>
+</html>
